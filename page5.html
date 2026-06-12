@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Happy Birthday 🤍</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Single+Day&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: Poppins, sans-serif;
+            color: white;
+        }
+
+        /* ---------- Screens ---------- */
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1s;
+        }
+
+        #gift {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* ---------- Stars ---------- */
+
+        .star {
+            position: absolute;
+            color: white;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .2
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* ---------- Cake ---------- */
+
+        .cake {
+            position: relative;
+            width: 180px;
+            height: 170px;
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 15px;
+        }
+
+        .layer1 {
+            bottom: 0;
+            width: 180px;
+            height: 60px;
+            background: #ff9ecf;
+        }
+
+        .layer2 {
+            bottom: 55px;
+            width: 140px;
+            height: 50px;
+            background: #ffc4df;
+        }
+
+        .layer3 {
+            bottom: 100px;
+            width: 100px;
+            height: 40px;
+            background: #ffe0ef;
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: white;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: gold;
+            border-radius: 50%;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker .4s infinite alternate;
+            box-shadow: 0 0 20px gold;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: translateX(-50%) scale(1)
+            }
+
+            to {
+                transform: translateX(-50%) scale(1.2)
+            }
+        }
+
+        button {
+            font-family: "Single Day", cursive;
+            margin-top: 50px;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: black;
+            font-size: 25px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .4s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px white;
+        }
+
+        /* ---------- Floral Circle ---------- */
+
+        .ring {
+            background-image: url(flower-ring-transparent.png);
+            background-repeat: no-repeat;
+            background-position: center -50px;
+            background-size: 700px;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 35px;
+        }
+
+        .title {
+            position: absolute;
+            font-size: 80px;
+            text-align: center;
+            top: 150px;
+            color: #f6e7df;
+        }
+
+        .message {
+            margin-top: 40px;
+            max-width: 700px;
+            padding: 0 30px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: typeIn 4s forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes typeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ---------- Petals ---------- */
+
+        .petal {
+            position: absolute;
+            color: white;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-100px) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* ---------- Responsive ---------- */
+
+        @media (max-width: 768px) {
+            .cake {
+                transform: scale(0.85);
+            }
+
+            .title {
+                font-size: 60px;
+                top: 110px;
+            }
+
+            .ring {
+                background-size: 520px;
+                background-position: center -30px;
+            }
+
+            .ring p {
+                font-size: 36px;
+                bottom: 60px;
+                padding: 0 20px;
+                text-align: center;
+            }
+
+            .message {
+                font-size: 16px;
+                max-width: 90%;
+                padding: 0 20px;
+            }
+
+            button {
+                font-size: 20px;
+                padding: 14px 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cake {
+                transform: scale(0.65);
+            }
+
+            .title {
+                font-size: 45px;
+                top: 80px;
+            }
+
+            .ring {
+                background-size: 380px;
+                background-position: center -15px;
+            }
+
+            .ring p {
+                font-size: 28px;
+                bottom: 40px;
+                padding: 0 15px;
+            }
+
+            .message {
+                font-size: 14px;
+                margin-top: 25px;
+                background-color: aqua;
+            }
+
+            button {
+                font-size: 18px;
+                padding: 12px 28px;
+                margin-top: 30px;
+            }
+
+            button img {
+                width: 28px !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .cake {
+                transform: scale(0.55);
+            }
+
+            .title {
+                font-size: 36px;
+                top: 60px;
+            }
+
+            .ring {
+                background-size: 320px;
+                background-position: center -10px;
+            }
+
+            .ring p {
+                font-size: 22px;
+                bottom: 40px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cakeScreen" class="screen">
+
+        <div class="cake">
+
+            <div class="layer layer1"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer3"></div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+        <button onclick="openGift()" style="display: flex; align-items: center;">
+            Open Gift <img src="gift.png" alt="gift" width="35" style="margin: 0 0 0 10px; padding: 0;">
+        </button>
+
+    </div>
+
+    <div id="gift" class="screen">
+        <div class="ring">
+            <div class="title"
+                style="font-family: Playfair Display, serif; font-style: italic; margin-top: 1.5rem; line-height: 1.1;">
+                Happy <br> Birthday <br> <span style="font-style: normal; color: #f6e7df;">❀</span>
+            </div>
+            <p
+                style="font-family: Caveat, cursive; font-size: 50px; font-weight: 500; color: #e8b4b8; position: absolute; bottom: 90px;">
+                To the Prettiest Person and the Most Beautiful Soul I Know</p>
+        </div>
+    </div>
+
+    <script>
+
+        for (let i = 0; i < 60; i++) {
+            let s = document.createElement('div');
+            s.className = 'star';
+            s.innerHTML = '•';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.fontSize = Math.random() * 5 + 3 + 'px';
+            document.body.appendChild(s);
+        }
+
+        function openGift() {
+
+            document.getElementById('cakeScreen').style.opacity = '0';
+            document.getElementById('cakeScreen').style.visibility = 'hidden';
+
+            document.getElementById('gift').style.opacity = '1';
+            document.getElementById('gift').style.visibility = 'visible';
+
+            for (let i = 0; i < 40; i++) {
+
+                let p = document.createElement('div');
+
+                p.className = 'petal';
+                p.innerHTML = '❀';
+
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = (15 + Math.random() * 20) + 'px';
+                p.style.animationDuration = (6 + Math.random() * 8) + 's';
+
+                document.body.appendChild(p);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
